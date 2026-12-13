@@ -1,0 +1,16 @@
+{
+  "appId": "com.oldrosetown.game",
+  "appName": "Oldrose Town",
+  "webDir": "www",
+  "backgroundColor": "#c87fa8",
+  "zoomEnabled": false,
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  },
+  "ios": {
+    "scrollEnabled": false,
+    "contentInset": "never"
+  }
+}

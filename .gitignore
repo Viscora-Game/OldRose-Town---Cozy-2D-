@@ -1,0 +1,8 @@
+node_modules/
+yayin/
+*.aab
+*.apk
+*.jks
+*.keystore
+*.p8
+.DS_Store

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Oldrose Town</string>
+    <string name="title_activity_main">Oldrose Town</string>
+    <string name="package_name">com.oldrosetown.game</string>
+    <string name="custom_url_scheme">com.oldrosetown.game</string>
+</resources>

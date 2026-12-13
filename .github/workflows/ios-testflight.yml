@@ -1,0 +1,87 @@
+# Oldrose Town iOS: derler, imzalar ve TestFlight'a yukler.
+# "ios" dalina her gonderimde calisir (main dali GitHub Pages sitesi, ona dokunmaz).
+# Gereken secrets: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (bkz. IOS-KURULUM.md)
+name: iOS TestFlight
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+    inputs:
+      surum:
+        description: "Kullaniciya gorunen surum (MARKETING_VERSION)"
+        default: "1.0"
+        required: true
+
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      TEAM_ID: V7VXPSB9DH
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - name: Secrets var mi
+        env:
+          P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          if [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ] || [ -z "$P8" ]; then
+            echo "::error::ASC_KEY_ID, ASC_ISSUER_ID ve ASC_KEY_P8 secrets eklenmeli (Settings > Secrets and variables > Actions)"; exit 1; fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bagimliliklar ve Capacitor senkronu
+        run: |
+          npm ci
+          npx cap sync ios
+
+      - name: Xcode surumu
+        run: xcodebuild -version
+
+      - name: App Store Connect API anahtari
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
+          echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" >> "$GITHUB_ENV"
+
+      - name: Arsivle (Release)
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="${{ inputs.surum || '1.0' }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: Imzala ve TestFlight'a yukle
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"
+
+      - name: Anahtari sil
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Simgeye dokununca Android'in duz renkli acilis penceresi cikmasin diye saydam: ilk gorunen sey kapaktir.
+         windowDisablePreview ana ekrandan acilista yok sayiliyor. Android 8.0 saydam ekranda yon kilidine izin vermez, o yuzden v27. -->
+    <style name="AppTheme.Kapak" parent="AppTheme.NoActionBar">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

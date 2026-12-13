@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Oldrose Town</title>
+<link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#c87fa8;overflow:hidden}
+#kapak{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%;z-index:50;transition:opacity .6s}</style>
+</head>
+<body>
+<img id="kapak" src="kapak.webp" alt="Oldrose Town">
+<!-- Assets from Bloomseed by Cocophany. Cave tiles by Khwangwala, crops by josehzz (CC0) -->
+<script>
+// Acilis: indirilen paket uygulamadakinden yeniyse onu, degilse uygulamanin icindekini calistirir. Yeni paketi arka planda indirir, sonraki acilista kullanir.
+(() => {
+  const KABUK = 1, IOS = window.Capacitor?.getPlatform?.() === "ios", ADRES = (!IOS && localStorage.getItem("_adres")) || "https://viscora-game.github.io/OldRose-Town---Cozy-2D-/"; // iOS: uzaktan kod indirilmez (App Store 2.5.2), oyun her zaman uygulamanin icindeki paketle acilir
+  const db = () => new Promise((ok, no) => { const r = indexedDB.open("guncelleme", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+  const islem = (mod, f) => db().then(d => new Promise((ok, no) => { const t = d.transaction("p", mod), r = f(t.objectStore("p")); t.oncomplete = () => { d.close(); ok(r.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; }));
+  const durum = () => { try { return JSON.parse(localStorage.getItem("_guncel")) || {}; } catch { return {}; } }, yaz = d => localStorage.setItem("_guncel", JSON.stringify(d));
+  const gecerli = p => p && Number.isInteger(p.v) && p.kabuk <= KABUK && p.js && p.img;
+  const kapak = document.getElementById("kapak"), basla = performance.now(); // acilis gorseli: oyun hazir olunca (en az 1,5 sn) yumusakca kalkar, dokununca hemen
+  function kapagiKaldir() {
+    let dokun = false; kapak.addEventListener("pointerdown", () => dokun = true);
+    const bak = setInterval(() => {
+      const s = performance.now() - basla; let hazir = false; try { hazir = (0, eval)("t > 0 && hits.length > 0"); } catch {}
+      if (!(hazir && (dokun || s > 1500)) && s < 9000) return;
+      clearInterval(bak); kapak.style.opacity = 0; kapak.style.pointerEvents = "none"; setTimeout(() => kapak.remove(), 700);
+    }, 50);
+  }
+  async function sec() {
+    const ic = await (await fetch("paket.json")).json(), d = durum(); if (IOS) return ic;
+    if (!(d.v > ic.v) || d.kotu === d.v) { if (d.v && d.v <= ic.v) { yaz({ kotu:d.kotu }); islem("readwrite", s => s.clear()).catch(() => {}); } return ic; }
+    if (d.deneme >= 2) { yaz({ kotu:d.v }); return ic; } // iki kez acilamayan guncelleme birakilir
+    try { const p = await islem("readonly", s => s.get("paket")); if (gecerli(p) && p.v === d.v) { if (!d.tamam) yaz({ ...d, deneme:(d.deneme || 0) + 1 }); return p; } } catch {}
+    yaz({ kotu:d.kotu }); return ic;
+  }
+  function calistir(p) {
+    window.PAKET = p; let hata = false; addEventListener("error", () => { if (!tamam) hata = true; }); let tamam = false;
+    const c = document.createElement("style"); c.textContent = p.css; document.head.append(c); document.body.innerHTML = p.body; document.body.append(kapak); kapagiKaldir();
+    const s = document.createElement("script"); s.textContent = p.js + "\n//# sourceURL=oyun-" + p.v + ".js"; document.body.append(s);
+    setTimeout(() => { // birkac saniye hatasiz cizdiyse guncelleme saglam sayilir
+      let iyi = false; try { iyi = !hata && (0, eval)("t > 1000 && hits.length > 0"); } catch {}
+      tamam = true; const d = durum(); if (iyi && d.v === p.v) yaz({ ...d, tamam:1, deneme:0 }); else if (!iyi && d.v === p.v && !d.tamam && !document.hidden) { yaz({ kotu:d.v }); location.reload(); return; }
+      if (!IOS) ara(p.v);
+    }, 6000);
+  }
+  async function ara(su) {
+    try {
+      const m = await (await fetch(ADRES + "surum.json?t=" + Date.now(), { cache:"no-store" })).json(), d = durum();
+      if (!(m.v > su) || m.kabuk > KABUK || m.v === d.kotu || !/^paket-\d+\.json$/.test(m.dosya)) return;
+      const b = await (await fetch(ADRES + m.dosya)).arrayBuffer(), h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");
+      if (h !== m.sha) return; // eksik ya da bozuk inmis
+      const p = JSON.parse(new TextDecoder().decode(b)); if (!gecerli(p) || p.v !== m.v) return;
+      await islem("readwrite", s => s.put(p, "paket")); yaz({ v:p.v, kotu:d.kotu });
+      (0, eval)('typeof say === "function" && (say("YENİ SÜRÜM İNDİ! OYUNU YENİDEN AÇINCA GELECEK"), note.t = 6000)');
+    } catch {} // internet yoksa oyun aynen surer
+  }
+  sec().then(calistir).catch(e => { kapak.remove(); document.body.append("Oyun açılamadı: " + e); });
+})();
+</script>
+</body>
+</html>
