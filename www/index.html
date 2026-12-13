@@ -6,9 +6,11 @@
 <title>Oldrose Town</title>
 <link rel="icon" href="data:,">
 <style>html,body{margin:0;height:100%;background:#c87fa8;overflow:hidden}
+html.ios,html.ios body{background:#1c5f4f}html.ios #kapak{display:none}
 #kapak{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%;z-index:50;transition:opacity .6s}</style>
 </head>
 <body>
+<script>if(window.Capacitor?.getPlatform?.()==="ios")document.documentElement.className="ios"</script>
 <img id="kapak" src="kapak.webp" alt="Oldrose Town">
 <!-- Assets from Bloomseed by Cocophany. Cave tiles by Khwangwala, crops by josehzz (CC0) -->
 <script>

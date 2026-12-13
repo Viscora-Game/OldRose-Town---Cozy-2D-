@@ -11,6 +11,7 @@
   },
   "ios": {
     "scrollEnabled": false,
-    "contentInset": "never"
+    "contentInset": "never",
+    "backgroundColor": "#1c5f4f"
   }
 }
