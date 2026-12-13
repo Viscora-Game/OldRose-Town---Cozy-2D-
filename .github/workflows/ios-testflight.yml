@@ -1,6 +1,6 @@
 # Oldrose Town iOS: derler, imzalar ve TestFlight'a yukler.
 # "ios" dalina her gonderimde calisir (main dali GitHub Pages sitesi, ona dokunmaz).
-# Gereken secrets: APPLE_API_KEY_ID, APPLE_API_ISSUER_ID, APPLE_API_PRIVATE_KEY
+# Gereken secrets: ASC_KEY_ID, ASC_ISSUER_ID, APPLE_API_PRIVATE_KEY
 name: iOS TestFlight
 on:
   push:
@@ -18,15 +18,15 @@ jobs:
     timeout-minutes: 60
     env:
       TEAM_ID: V7VXPSB9DH
-      KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
-      ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - name: Secrets var mi
         env:
           P8: ${{ secrets.APPLE_API_PRIVATE_KEY }}
         run: |
           if [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ] || [ -z "$P8" ]; then
-            echo "::error::APPLE_API_KEY_ID, APPLE_API_ISSUER_ID ve APPLE_API_PRIVATE_KEY secrets eklenmeli (Settings > Secrets and variables > Actions)"; exit 1; fi
+            echo "::error::ASC_KEY_ID, ASC_ISSUER_ID ve APPLE_API_PRIVATE_KEY secrets eklenmeli (Settings > Secrets and variables > Actions)"; exit 1; fi
 
       - uses: actions/checkout@v4
 
