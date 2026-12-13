@@ -37,8 +37,9 @@ jobs:
 
       - name: Bagimliliklar ve Capacitor senkronu
         run: |
-          npm ci
-          npx cap sync ios
+          set -o pipefail
+          { npm ci && npx cap sync ios; } 2>&1 | tee "$RUNNER_TEMP/sync.log" || {
+            echo "::error title=sync::$(tail -40 "$RUNNER_TEMP/sync.log" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
 
       - name: Xcode surumu
         run: xcodebuild -version
