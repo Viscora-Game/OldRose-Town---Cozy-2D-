@@ -28,11 +28,11 @@ jobs:
           if [ -z "$KEY_ID" ] || [ -z "$ISSUER_ID" ] || [ -z "$P8" ]; then
             echo "::error::ASC_KEY_ID, ASC_ISSUER_ID ve APPLE_API_PRIVATE_KEY secrets eklenmeli (Settings > Secrets and variables > Actions)"; exit 1; fi
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Bagimliliklar ve Capacitor senkronu
