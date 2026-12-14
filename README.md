@@ -6,4 +6,4 @@ Bu depo yalnızca uygulamanın güncelleme paketini yayınlar; kaynak kod ve gö
 
 Görseller: Assets from Bloomseed by [Cocophany](https://cocophany.itch.io/bloomseed). Mağara: Khwangwala. Ekinler: josehzz (CC0).
 
-© Viscora Game. Paketin içeriği ayrı olarak kopyalanamaz, dağıtılamaz ya da satılamaz.
+© Viscora Games. Paketin içeriği ayrı olarak kopyalanamaz, dağıtılamaz ya da satılamaz.
