@@ -39,7 +39,8 @@ html.ios,html.ios body{background:#b4818d url(kapak.webp) center/cover no-repeat
   }
   function calistir(p) {
     window.PAKET = p; let hata = false; addEventListener("error", () => { if (!tamam) hata = true; }); let tamam = false;
-    const c = document.createElement("style"); c.textContent = p.css; document.head.append(c); document.body.innerHTML = p.body; document.body.append(kapak); kapagiKaldir();
+    const c = document.createElement("style"); c.textContent = p.css; document.head.append(c); if (IOS) { const k = document.createElement("style"); k.textContent = "html.ios,html.ios body{background:#b4818d url(kapak.webp) center/cover no-repeat}"; document.head.append(k); } // kapak hic sokulmez: yeniden cizilirken arkadaki oyun rengi (yesil) bir an gorunmesin
+    [...document.body.childNodes].forEach(n => n !== kapak && n.remove()); kapak.insertAdjacentHTML("beforebegin", p.body); kapagiKaldir();
     const s = document.createElement("script"); s.textContent = p.js + "\n//# sourceURL=oyun-" + p.v + ".js"; document.body.append(s);
     setTimeout(() => { // birkac saniye hatasiz cizdiyse guncelleme saglam sayilir
       let iyi = false; try { iyi = !hata && (0, eval)("t > 1000 && hits.length > 0"); } catch {}
