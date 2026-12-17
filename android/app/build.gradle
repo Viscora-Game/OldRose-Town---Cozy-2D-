@@ -14,8 +14,8 @@ android {
         applicationId "com.oldrosetown.game"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 3
-        versionName "0.1.2"
+        versionCode 5
+        versionName "1.1.1"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -24,9 +24,20 @@ android {
         }
     }
     buildTypes {
+        debug {
+            applicationIdSuffix ".deneme" // tabletteki Play surumunun (ve kaydinin) yanina ayri kurulur
+        }
         release {
-            minifyEnabled true
+            minifyEnabled false // R8, AdMob/WorkManager (WorkDatabase_Impl) reflection sinifini silmesin
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        // Yayin derlemesinin aynisi, test paket adi ve deneme imzasiyla: tablette Play surumunun yanina kurulur
+        // (./gradlew assembleYayinDeneme). Yalniz yayin derlemesinde cikan hatalari Play'e gondermeden yakalar.
+        yayinDeneme {
+            initWith release
+            applicationIdSuffix ".deneme"
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
         }
     }
 }
@@ -48,6 +59,7 @@ try {
     def servicesJSON = file('google-services.json')
     if (servicesJSON.text) {
         apply plugin: 'com.google.gms.google-services'
+        apply plugin: 'com.google.firebase.crashlytics'
     }
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")

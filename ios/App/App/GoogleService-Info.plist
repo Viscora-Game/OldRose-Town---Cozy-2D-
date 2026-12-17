@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>230241279074-0corasa9e9cjs0bq6lv4kk7rfa65f3oe.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.230241279074-0corasa9e9cjs0bq6lv4kk7rfa65f3oe</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>230241279074-j3lns56q3uf8j6550dl03ihpuh8maned.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDHn0B7_C8GyGcLMjC6Oq2HOSyXyJbYgTM</string>
+	<key>GCM_SENDER_ID</key>
+	<string>230241279074</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.oldrosetown.game</string>
+	<key>PROJECT_ID</key>
+	<string>oldrose-town</string>
+	<key>STORAGE_BUCKET</key>
+	<string>oldrose-town.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:230241279074:ios:9215cb063f0aabae83453b</string>
+</dict>
+</plist>

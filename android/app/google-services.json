@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "230241279074",
+    "project_id": "oldrose-town",
+    "storage_bucket": "oldrose-town.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230241279074:android:807ad7b1dc19363483453b",
+        "android_client_info": {
+          "package_name": "com.oldrosetown.game"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230241279074-eptbkcr2nu7nkgdvtod3mdo6hn8g8ro2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDELuHP1Y25EaKsdMzIxyVbsS5uEA1WYnU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230241279074-eptbkcr2nu7nkgdvtod3mdo6hn8g8ro2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:230241279074:android:b7a464e6ddb89fc783453b",
+        "android_client_info": {
+          "package_name": "com.oldrosetown.game.deneme"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "230241279074-otn7o1d2jkj1durtt0gpeitssne4pb64.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.oldrosetown.game.deneme",
+            "certificate_hash": "af61262411a67314cb4c5ad8d8fb3d2bd38e00ef"
+          }
+        },
+        {
+          "client_id": "230241279074-eptbkcr2nu7nkgdvtod3mdo6hn8g8ro2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDELuHP1Y25EaKsdMzIxyVbsS5uEA1WYnU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "230241279074-eptbkcr2nu7nkgdvtod3mdo6hn8g8ro2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

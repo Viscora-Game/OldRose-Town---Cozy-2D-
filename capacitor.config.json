@@ -7,11 +7,33 @@
   "plugins": {
     "SystemBars": {
       "insetsHandling": "disable"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_bildirim",
+      "iconColor": "#D9577A"
+    },
+    "FirebaseAuthentication": {
+      "skipNativeAuth": false,
+      "providers": [
+        "google.com"
+      ]
     }
   },
   "ios": {
     "scrollEnabled": false,
     "contentInset": "never",
     "backgroundColor": "#b4818d"
+  },
+  "experimental": {
+    "ios": {
+      "spm": {
+        "swiftToolsVersion": "6.1",
+        "packageTraits": {
+          "@capacitor-firebase/analytics": [
+            "AnalyticsWithoutAdIdSupport"
+          ]
+        }
+      }
+    }
   }
 }

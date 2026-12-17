@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:appCategory="game"
@@ -37,7 +38,13 @@
         <!-- WebView Google'a kullanim olcumu gondermesin -->
         <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
         <!-- AdMob: Google deneme kimligi. Android icin gercek AdMob uygulama kimligi gelince degistir -->
-        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713" />
+        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-5810332619798187~1611117954" />
+        <!-- Firebase Analytics: izin gelene kadar kapalı (js/analiz.js formdan sonra açar), reklam kimliği hiç toplanmaz -->
+        <meta-data android:name="google_analytics_default_allow_analytics_storage" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_storage" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_user_data" android:value="false" />
+        <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -53,4 +60,6 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Bildirimler tam saatinde olmak zorunda degil; Play'in kisitli izni istenmez -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 </manifest>

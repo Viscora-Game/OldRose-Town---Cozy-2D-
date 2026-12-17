@@ -18,4 +18,11 @@
 
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Room / WorkManager (AdMob icindeki WorkDatabase_Impl reflection ile yuklenir)
+-keep class * extends androidx.room.RoomDatabase
+-keep class androidx.work.impl.WorkDatabase_Impl { *; }
+-keep class androidx.work.** { *; }
+-keep class com.getcapacitor.** { *; }
+-keep class io.capawesome.** { *; }
+-keep class ee.forgr.** { *; }
+-keep class com.android.billingclient.** { *; }

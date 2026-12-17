@@ -9,6 +9,13 @@ android {
 
 dependencies {
     implementation project(':capacitor-community-admob')
+    implementation project(':capacitor-community-in-app-review')
+    implementation project(':capacitor-firebase-analytics')
+    implementation project(':capacitor-firebase-authentication')
+    implementation project(':capacitor-firebase-crashlytics')
+    implementation project(':capacitor-local-notifications')
+    implementation project(':capacitor-preferences')
+    implementation project(':capgo-native-purchases')
 
 }
 
