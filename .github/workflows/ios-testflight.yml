@@ -14,7 +14,7 @@ on:
 
 jobs:
   ios:
-    runs-on: xcode-27
+    runs-on: macos-26 # xcode-27 makinesi bulunamadigi icin (24.12.2026); Nisan 2027'den once xcode-27'ye don
     timeout-minutes: 60
     env:
       TEAM_ID: V7VXPSB9DH
