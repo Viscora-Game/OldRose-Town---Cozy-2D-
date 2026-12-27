@@ -9,7 +9,7 @@ on:
     inputs:
       surum:
         description: "Kullaniciya gorunen surum (MARKETING_VERSION)"
-        default: "1.3"
+        default: "1.4"
         required: true
 
 jobs:
@@ -67,7 +67,7 @@ jobs:
             -destination "generic/platform=iOS" \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             DEVELOPMENT_TEAM="$TEAM_ID" AD_HOC_CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="-" \
-            MARKETING_VERSION="${{ inputs.surum || '1.3' }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            MARKETING_VERSION="${{ inputs.surum || '1.4' }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
             2>&1 | tee "$RUNNER_TEMP/archive.log" || {
             echo "::error title=archive::$( (grep -E "error:|error -|Error|requires a provisioning|No profiles|No Account" "$RUNNER_TEMP/archive.log" | sort -u | head -30; echo ----; tail -25 "$RUNNER_TEMP/archive.log") | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
 
