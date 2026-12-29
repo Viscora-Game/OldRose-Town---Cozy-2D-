@@ -13,15 +13,62 @@ html.ios,html.ios body{background:transparent url(kapak.webp) center/cover no-re
 <script>if(window.Capacitor?.getPlatform?.()==="ios")document.documentElement.className="ios"</script>
 <img id="kapak" src="kapak.webp" alt="Oldrose Town">
 <!-- Assets from Bloomseed by Cocophany. Cave tiles by Khwangwala, crops by josehzz (CC0) -->
-<script>
-// Acilis: indirilen paket uygulamadakinden yeniyse onu, degilse uygulamanin icindekini calistirir. Yeni paketi arka planda indirir, sonraki acilista kullanir.
+<script>/* Açılışta güncelleme (yalnız Android paketi): kapak ekrandayken yeni sürüm varsa indirir, oyun onunla açılır. İnternet yoksa ya da yavaşsa eldeki sürüm açılır, indirme arkada sürer.
+   Bu dosya iki yerde çalışır: paketle.mjs bunu uygulamanın açılış sayfasına da koyar (oyun başlamadan bakar); eski uygulamalarda oyun paketinin içinden çalışır, inince sayfayı yeniler. iPhone'da hiç çalışmaz. */
 (() => {
-  const KABUK = 1, IOS = window.Capacitor?.getPlatform?.() === "ios", ADRES = (!IOS && localStorage.getItem("_adres")) || "https://viscora-game.github.io/OldRose-Town---Cozy-2D-/"; // iOS: uzaktan kod indirilmez (App Store 2.5.2), oyun her zaman uygulamanin icindeki paketle acilir
+  if (window.GUN || window.Capacitor?.getPlatform?.() === "ios") return;
+  const KABUK = 1, ADRES = localStorage.getItem("_adres") || "https://viscora-game.github.io/OldRose-Town---Cozy-2D-/", BAK = 2500, BEKLE = 12000, eskiFetch = window.fetch.bind(window);
+  const YAZI = {"tr":[54,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAAOCAYAAABkbO8dAAAA/klEQVR4AeTRUQrCQBADUPUkfnkoD+ih/PImyitEpsuu0ioItRAmk8nONu1ht9Hn/4KdT8e7n5mK/wJr7x/+scv1thckFf8F1t7/DObLBALgvVq18OrFITM1iF57GtBSK4/W1uoJj0c/BSP4MoFBD3xV17dn2r76e7z129nztRqfs2pmtZ+CZbClOgsmPYwC1i8y8rw63zvT+kd3RFd7e2h2ZT4LFpFpLZbuWOp/9V52CcczC0Z4B4ffeT6df+OOKZhFkkJ9qbavM7x3zhkwBxxwwAEHHPAlyN1q79wUzIAhGPV04FMBh8o/6e2BukMP0XCofXjqMxjjlrDZYA8AAAD//6l+bDQAAAAGSURBVAMAqavoHaaNml0AAAAASUVORK5CYII="],"en":[33,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAOCAYAAAChHnWMAAAAsUlEQVR4AezRwQ0CQQwDQKASXhRFgRTFi05Ac5JRhDbsB8E+OMlKYntzvr3DboHnHyI/YZ2bOJ+Od6lqTR++zuFUoAWZax311d/exOV62zNaAHXG11kfj1rB+zrzB7Q2BPFbaEP4Amm7IPROq7wdIy8OeNsQDjN0mOndufD1fBsi5k/U+sLRvmeIXM3IhKPPlvHNYIddEO8WghAQ9GpghjrrR1zl3+k04N9CaH6JJUI8AAAA//83yiDbAAAABklEQVQDACyIfB1TLGvzAAAAAElFTkSuQmCC"],"es":[48,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAOCAYAAABpcp9aAAAA20lEQVR4AezRQQ6CQBQDUPUkrjyUB/RQrryJ5pF80kwExrggYyRp+tvfAQqnw+DXv8DeP/B3/sD1cn7m16SBhwulk9fm3NU9MB+2ZnuQLaSe/gDjdn8csRCmgW6Zl6g8Tr+d3QfKl6dxejUXZ0Y29VSggiPyXECzbwr0npfzBetZdM3YrvX4S5gLOLgU6vF7znuxNtfqnmdlZi6Q5t7zJ6XeFnADXwuWyqztnLEHc4IH6W3N8t5JDqeeCjBriYEHZmhnGnKX2gztngetnzpnWeAVUk8FajEiD1/gBQAA///xBJJBAAAABklEQVQDABMbuB2rp5fnAAAAAElFTkSuQmCC"],"pt":[44,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAOCAYAAABU4P48AAAA0UlEQVR4AezRUQoCMRADUPUkfnkoD+ih/PImyivMMgzd0v3Yj4JCSCaTLWm9XRb7/Quf/Yet+8LPx/0br0MHeHTmkc473wX4YMbQ0zywD+S5vTDj9f5csRCdmc6Qk8HZr1oGwpc34+yFDs4Z2Ty3whFcgbfCbnKk8GxezgvF2ebQ2K56/D1shX24F+r5M3lFaq7OvbNH3lZ4FDp7d+QS04W91qi4PdQMD6o/muXjEjjPrTDTAcE9bQd5l2ca6p4H1c9z1rLAC+S5FY7FCrxc4R8AAAD//3Qmi1YAAAAGSURBVAMAjRmkHRPLiEMAAAAASUVORK5CYII="],"de":[64,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAOCAYAAACfOxrCAAABGElEQVR4AezSQU5DQQwD0MJJWHEoDsihWHET0KvkKo1mpqMvdfWLZMVx7HSI/vvl5H+vA5z8A7i8vgBfwNfnx58apK81nAcHfIQ6C68VB9leq9Z572Wh6voguh4HPNBvfwHfP79vgkLQexrwzGbmZrXiFY/y8caXfdFVGuCA84fXun0AoaPw4x5xNP/M3N0BPHT2Y2a7/wRv3bObS6bno9dq58zXdT1/zYffHSDiqFpg0WjWNd6q7eaS6fnovfKNdtOrVz/y8dwOwLAyMh/Fs/YefU/N3Q7gkQap+Ao52MqzO7Nr5TWH6tHD6L10qP4Zvx6gL0m/qpn1xdFnlT+zcD2k79UMRjoN6hyHrushM/x6AOSsOP0B/gEAAP//7AF+2QAAAAZJREFUAwBBwPAdc99PEgAAAABJRU5ErkJggg=="],"fr":[43,"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACsAAAAOCAYAAAC2POVFAAAA5UlEQVR4AdSQ0Q3CMAxEgUn4YigGZCi+2AT0Ir3KtZo0glQolU7nO9vJpZfTRN/wsPfb9X3U+4eHfTxf56MCDw/LXyUwPBolbP4TaplLqUGs1XgRNd+Z2N+q9WDgXgmL0JTxBB5/C+hRA7XsLKxXY2Y4A67NxP4SVhOuLf7bX8K2gvCA/Pqs436rF+d6as7ifmZXYTVpZNBjUR9tnbnVy7N7mrO8dxV2b/HXvpd+e05XWC4BvNKL0EDdw+yzAzMPR42HhrdQwrIUm+rI1sxRC3QEPlqmjsh+1NSCHerIJSzGDJgq7AcAAP//KYP7swAAAAZJREFUAwDrnqAdjZDonQAAAABJRU5ErkJggg=="]};
+  const durum = () => { try { return JSON.parse(localStorage.getItem("_guncel")) || {}; } catch { return {}; } };
+  const koy = p => new Promise((ok, no) => { const r = indexedDB.open("guncelleme", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onerror = () => no(r.error); r.onsuccess = () => { const d = r.result, q = d.transaction("p", "readwrite"); q.objectStore("p").put(p, "paket"); q.oncomplete = () => { d.close(); ok(); }; q.onerror = q.onabort = () => { d.close(); no(q.error); }; }; });
+  let suruyor = false;
+  async function bak(su, ms) { /* yeni sürüm yoksa null */
+    const a = new AbortController(), z = setTimeout(() => a.abort(), ms);
+    try { const m = await (await eskiFetch(ADRES + "surum.json?t=" + Date.now(), { cache:"no-store", signal:a.signal })).json(); return m.v > su && m.kabuk <= KABUK && m.v !== durum().kotu && /^paket-\d+\.json$/.test(m.dosya) ? m : null; } catch { return null; } finally { clearTimeout(z); }
+  }
+  async function indir(m, ilerle) { /* inip sağlam kaydedildiyse true */
+    suruyor = true;
+    try {
+      const r = await eskiFetch(ADRES + m.dosya); if (!r.ok) return false; const o = r.body.getReader(), L = []; let n = 0;
+      for (;;) { const { done, value } = await o.read(); if (done) break; L.push(value); n += value.length; ilerle?.(Math.min(1, n / (m.boy || 4.9e6))); }
+      const b = new Uint8Array(n); let i = 0; L.forEach(x => { b.set(x, i); i += x.length; });
+      if ([...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("") !== m.sha) return false; /* eksik ya da bozuk */
+      const p = JSON.parse(new TextDecoder().decode(b)); if (!p || p.v !== m.v || !(p.kabuk <= KABUK) || !p.js || !p.img) return false;
+      await koy(p); localStorage.setItem("_guncel", JSON.stringify({ v:p.v, kotu:durum().kotu })); return true;
+    } catch { return false; } finally { suruyor = false; }
+  }
+  const haber = () => { try { (0, eval)('typeof say === "function" && (say("YENİ SÜRÜM İNDİ! OYUNU YENİDEN AÇINCA GELECEK"), note.t = 6000)'); } catch {} };
+  function perde() {
+    let l = "en"; try { const nav = (navigator.language || "en").slice(0, 2).toLowerCase(), q = (JSON.parse(localStorage.getItem("ayar")) || {}).lang; l = YAZI[q] ? q : localStorage.getItem("ciftlik") ? "tr" : YAZI[nav] ? nav : "en"; } catch {}
+    const [w, src] = YAZI[l], k = innerHeight < 330 ? 1.5 : 2, d = document.createElement("div"), resim = document.getElementById("kapak");
+    d.id = "guncelle"; d.style.cssText = "position:fixed;inset:0;z-index:60;touch-action:none";
+    if (resim) { const r = resim.cloneNode(); r.id = ""; r.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 30%"; d.append(r); }
+    d.insertAdjacentHTML("beforeend", `<div style="position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:${3 * k}px ${8 * k}px ${7 * k}px;background:#ffefd2;border:${k}px solid #140c10;box-shadow:inset 0 ${-2 * k}px #dcb48c,inset 0 ${k}px #fffaf0"><img src="${src}" style="display:block;margin:0 auto;width:${w * k}px;height:${14 * k}px;image-rendering:pixelated"><div style="width:${110 * k}px;height:${7 * k}px;margin-top:${2 * k}px;box-sizing:border-box;border:${k}px solid #140c10;background:#c98a6a"><div id="guncelle-dolu" style="width:0;height:100%;background:#4fc46a;box-shadow:inset 0 ${k}px #9be88a"></div></div></div>`);
+    document.body.append(d); const dolu = d.querySelector("#guncelle-dolu"); return { ilerle: x => dolu.style.width = Math.round(x * 54) / 54 * 100 + "%", kalk: () => d.remove() };
+  }
+  /* true: yeni sürüm kaydedildi, onunla açılabilir */
+  async function acilis(su, once) {
+    const m = await bak(su, BAK); if (!m || once && !once(m)) return false;
+    const P = perde(); let gec = false; const is = indir(m, P.ilerle); is.then(ok => { if (gec && ok) haber(); });
+    const ok = await Promise.race([is, new Promise(r => setTimeout(() => r(null), BEKLE))]); if (ok) return true; gec = ok === null; P.kalk(); return false;
+  }
+  async function arka(su) { if (suruyor || durum().v > su) return; const m = await bak(su, 15000); if (m && !suruyor && await indir(m)) haber(); }
+  window.GUN = { acilis, arka, kalk: () => document.getElementById("guncelle")?.remove() };
+  if (!window.PAKET) return;
+  /* eski uygulama: oyun açılmış durumda; açılış sayfasının kendi araması biz indirirken ikinci kez indirmesin */
+  window.fetch = (u, ...r) => suruyor && String(u).startsWith(ADRES + "surum.json") ? Promise.reject(new Error("indiriliyor")) : eskiFetch(u, ...r);
+  acilis(PAKET.v, m => { if (sessionStorage.getItem("_gun") === String(m.v)) return false; sessionStorage.setItem("_gun", m.v); return true; }).then(ok => { if (ok) location.reload(); });
+})();
+</script>
+<script>
+// Acilis: indirilen paket uygulamadakinden yeniyse onu, degilse uygulamanin icindekini calistirir. Android: yeni paket acilista iner (GUN.acilis); yetismezse arka planda iner, sonraki acilista kullanilir.
+(() => {
+  const KABUK = 1, IOS = window.Capacitor?.getPlatform?.() === "ios"; // iOS: uzaktan kod indirilmez (App Store 2.5.2), oyun her zaman uygulamanin icindeki paketle acilir
   const db = () => new Promise((ok, no) => { const r = indexedDB.open("guncelleme", 1); r.onupgradeneeded = () => r.result.createObjectStore("p"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
   const islem = (mod, f) => db().then(d => new Promise((ok, no) => { const t = d.transaction("p", mod), r = f(t.objectStore("p")); t.oncomplete = () => { d.close(); ok(r.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; }));
   const durum = () => { try { return JSON.parse(localStorage.getItem("_guncel")) || {}; } catch { return {}; } }, yaz = d => localStorage.setItem("_guncel", JSON.stringify(d));
   const gecerli = p => p && Number.isInteger(p.v) && p.kabuk <= KABUK && p.js && p.img;
-  const kapak = document.getElementById("kapak"), basla = performance.now(); // acilis gorseli: oyun hazir olunca (en az 1,5 sn) yumusakca kalkar, dokununca hemen
+  const kapak = document.getElementById("kapak"); let basla = performance.now(); // acilis gorseli: oyun hazir olunca (en az 1,5 sn) yumusakca kalkar, dokununca hemen
   function kapagiKaldir() {
     let dokun = false; kapak.addEventListener("pointerdown", () => dokun = true);
     const bak = setInterval(() => {
@@ -45,21 +92,14 @@ html.ios,html.ios body{background:transparent url(kapak.webp) center/cover no-re
     setTimeout(() => { // birkac saniye hatasiz cizdiyse guncelleme saglam sayilir
       let iyi = false; try { iyi = !hata && (0, eval)("t > 1000 && hits.length > 0"); } catch {}
       tamam = true; const d = durum(); if (iyi && d.v === p.v) yaz({ ...d, tamam:1, deneme:0 }); else if (!iyi && d.v === p.v && !d.tamam && !document.hidden) { yaz({ kotu:d.v }); location.reload(); return; }
-      if (!IOS) ara(p.v);
+      window.GUN?.arka(p.v);
     }, 6000);
   }
-  async function ara(su) {
-    try {
-      const m = await (await fetch(ADRES + "surum.json?t=" + Date.now(), { cache:"no-store" })).json(), d = durum();
-      if (!(m.v > su) || m.kabuk > KABUK || m.v === d.kotu || !/^paket-\d+\.json$/.test(m.dosya)) return;
-      const b = await (await fetch(ADRES + m.dosya)).arrayBuffer(), h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", b))].map(x => x.toString(16).padStart(2, "0")).join("");
-      if (h !== m.sha) return; // eksik ya da bozuk inmis
-      const p = JSON.parse(new TextDecoder().decode(b)); if (!gecerli(p) || p.v !== m.v) return;
-      await islem("readwrite", s => s.put(p, "paket")); yaz({ v:p.v, kotu:d.kotu });
-      (0, eval)('typeof say === "function" && (say("YENİ SÜRÜM İNDİ! OYUNU YENİDEN AÇINCA GELECEK"), note.t = 6000)');
-    } catch {} // internet yoksa oyun aynen surer
+  async function baslat() { // Android: kapak ekrandayken yeni surum inerse oyun onunla acilir (js/guncelle.js)
+    let p = await sec(); if (window.GUN) { try { if (await GUN.acilis(p.v)) p = await sec(); } catch {} }
+    basla = performance.now(); calistir(p); window.GUN?.kalk();
   }
-  sec().then(calistir).catch(e => { kapak.remove(); document.body.append("Oyun açılamadı: " + e); });
+  baslat().catch(e => { kapak.remove(); document.body.append("Oyun açılamadı: " + e); });
 })();
 </script>
 </body>

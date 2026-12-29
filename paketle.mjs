@@ -14,7 +14,7 @@ const SRC = new Function(ana.slice(i0, i1 + 1).join("\n") + "\n" + ekler.join("\
 for (const s of Object.values(SRC)) img[s] = "data:image/png;base64," + readFileSync(src + "assets/bloomseed/" + s).toString("base64");
 const ses = Object.fromEntries(readdirSync(src + "assets/ses").filter(f => f.endsWith(".ogg")).map(f => [f.slice(0, -4), "data:audio/ogg;base64," + readFileSync(src + "assets/ses/" + f).toString("base64")]));
 const paket = JSON.stringify({ v, kabuk:KABUK, css, body, js, img, ses, gizlilik:readFileSync("yayin/gizlilik.html", "utf8") }), sha = createHash("sha256").update(paket).digest("hex");
-rmSync("www", { recursive:true, force:true }); mkdirSync("www"); copyFileSync("kabuk/index.html", "www/index.html"); copyFileSync("kabuk/kapak.webp", "www/kapak.webp"); writeFileSync("www/paket.json", paket);
+rmSync("www", { recursive:true, force:true }); mkdirSync("www"); writeFileSync("www/index.html", readFileSync("kabuk/index.html", "utf8").replace("/*GUNCELLE*/", () => oku("js/guncelle.js"))); copyFileSync("kabuk/kapak.webp", "www/kapak.webp"); writeFileSync("www/paket.json", paket);
 for (const f of readdirSync("yayin")) if (/^paket-\d+\.json$/.test(f)) rmSync("yayin/" + f);
-writeFileSync(`yayin/paket-${v}.json`, paket); writeFileSync("yayin/surum.json", JSON.stringify({ v, kabuk:KABUK, dosya:`paket-${v}.json`, sha }) + "\n");
+writeFileSync(`yayin/paket-${v}.json`, paket); writeFileSync("yayin/surum.json", JSON.stringify({ v, kabuk:KABUK, dosya:`paket-${v}.json`, sha, boy:Buffer.byteLength(paket) }) + "\n");
 console.log(`surum ${v}: ${files.length} js, ${Object.keys(img).length} gorsel, ${(paket.length / 1024).toFixed(0)} KB`);
