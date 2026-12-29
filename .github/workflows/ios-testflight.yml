@@ -59,6 +59,14 @@ jobs:
           printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8"
           echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey_$KEY_ID.p8" >> "$GITHUB_ENV"
 
+      - name: Swift paketlerini indir (onbellek takilirsa yeniden dener)
+        run: |
+          for i in 1 2 3; do
+            xcodebuild -resolvePackageDependencies -project ios/App/App.xcodeproj -scheme App && exit 0
+            echo "::warning::paket indirme denemesi $i olmadi"; rm -rf "$HOME/Library/Caches/org.swift.swiftpm"; sleep 10
+          done
+          exit 1
+
       - name: Arsivle (Release)
         run: |
           set -o pipefail
