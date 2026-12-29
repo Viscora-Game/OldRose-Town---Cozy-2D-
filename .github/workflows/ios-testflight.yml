@@ -14,7 +14,7 @@ on:
 
 jobs:
   ios:
-    runs-on: macos-26 # xcode-27 makinesi bulunamadigi icin (24.12.2026); Nisan 2027'den once xcode-27'ye don
+    runs-on: macos-26-intel # 29.12.2026: arm64 makineleri (macos-26) iki kez 15 dk bulunamadi, Intel havuzunda ayni Xcode 26.6 var; Nisan 2027den once xcode-27ye don
     timeout-minutes: 60
     env:
       TEAM_ID: V7VXPSB9DH
