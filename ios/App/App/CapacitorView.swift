@@ -1,4 +1,5 @@
 import SwiftUI
+import AVFoundation
 import Capacitor
 
 public struct CapacitorView: UIViewControllerRepresentable {
@@ -17,5 +18,15 @@ final class SaydamBridgeViewController: CAPBridgeViewController {
         webView?.isOpaque = false
         webView?.backgroundColor = .clear
         webView?.scrollView.backgroundColor = .clear
+    }
+
+    // Tam ekran reklam kapaninca bu ekran yeniden gorunur: reklam SDK'sinin kapattigi ses oturumu geri acilir, yoksa oyunun muzigi sessiz kalabiliyor
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            let ses = AVAudioSession.sharedInstance()
+            try? ses.setCategory(.ambient, mode: .default)
+            try? ses.setActive(true)
+        }
     }
 }
